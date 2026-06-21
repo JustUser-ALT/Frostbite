@@ -1,0 +1,43 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/bloodball/-back-ups-for-libs/main/wizard"))()
+
+local Window = Library:NewWindow("Main")
+local MainSection = Window:NewSection("Features")
+
+MainSection:CreateButton("Ice Trials", function()
+    local player = game:GetService("Players").LocalPlayer
+    game:GetService('TeleportService'):Teleport(17290438723, player)
+end)
+
+MainSection:CreateButton("Tp to Ice Essence", function()
+    local player = game:GetService("Players").LocalPlayer
+    local character = player.Character
+    if not character then return end
+    
+    local hrp = character:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+    
+    local door = workspace:FindFirstChild("FinishDoor_Ice")
+    if door then
+        local part = door:FindFirstChild("Part", true) or (door:FindFirstChild("Model") and door.Model:FindFirstChild("Part"))
+        
+        if part then
+            hrp.CFrame = part.CFrame
+            task.wait(0.3)
+            
+            local prompt = part:FindFirstChildOfClass("ProximityPrompt") or door:FindFirstChildOfClass("ProximityPrompt", true)
+            if prompt then
+                prompt.HoldDuration = 0
+                task.wait(0.1)
+                
+                if fireproximityprompt then
+                    fireproximityprompt(prompt)
+                else
+                    prompt:InputHoldBegin()
+                    task.wait(0.05)
+                    prompt:InputHoldEnd()
+                end
+            end
+        end
+    end
+end)
+
